@@ -2,7 +2,7 @@ name: Discover official series and films
 on:
   workflow_dispatch:
   schedule:
-    - cron: '2,17,32,47 * * * *'
+    - cron: '17 5 * * *'
 permissions:
   contents: write
   pages: write
@@ -46,6 +46,8 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public-updates
+      - name: Allow Pages artifact indexing
+        run: sleep 15
       - name: Publish validated catalog
         id: deployment
         uses: actions/deploy-pages@v4
